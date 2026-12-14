@@ -1,10 +1,11 @@
 # Enemies of Night City (Patch 2.5) — Bug Analysis & Compatibility Report
 
 **Target Repository:** `https://github.com/ryanyamaguchi/Enemies-of-night-city-patch-2.5`  
-**Mod Package:** `Enemies_of_Night_City_Patch_2.5_Fixed` (Patch 2.51 / v2.5.2)  
+**Mod Package:** `Enemies_of_Night_City_Patch_2.5_Fixed` (Patch 2.51 / v2.5.3)  
 **Target Dependencies Verified (ignoring `.ini` files):**
 - Cyberpunk 2077 Patch `2.51` (`3.0.88.65183`)
-- Cyber Engine Tweaks `1.39.0` (LuaJIT 2.1.0 / Lua 5.1)
+- Cyber Engine Tweaks `1.39.2` (LuaJIT 2.1.0 / Lua 5.1)
+- RED4ext `1.32.0`
 - Native Settings UI `1.97` (`minCETVersion = 1.25`)
 - Redscript `0.5.32`+ / `1.0.5` (`scc.exe` / `scc_lib.dll`)
 
@@ -250,3 +251,15 @@ All static checks were executed in an isolated temporary directory (and cleaned 
      - **Invalid `palica_wa_inline5` reference (`Base.lua:4031, 4044`):** Fixed `"Character.generic_shotgun_fshotgun2_palica_wa_inline5"` (not present in `tweakdb_ep1.bin`) to `"Character.generic_shotgun_fshotgun2_palica_ma_inline5"` for `generic_shotgun_fshotgun2_palica_ma_inline4` and `prevention_bountyhunter_shotgun_mb_inline8`.
 3. **Patch 2.51 Isolated Redscript Compile:**
    - Compiled `r6\scripts\ENC\BreakHold.reds` and `r6\scripts\ENC\ShockImmunityScanner.reds` against Patch 2.51 `final.redscripts.bk` (`scc.exe -W`): **`ExitCode = 0`**, **0 errors**, **0 warnings**.
+
+---
+
+## Official Dec 14 Framework Compatibility Audit (`CET 1.39.2` / `RED4ext 1.32.0`)
+
+1. **CET `1.39.2` (`v1.39.0...v1.39.2`) Audit:**
+   - Audited commits `6cc0edd` (TweakDB reload handling via `FlatPool::Reset()` / `TweakDB::Reset()`), `4e4bdc2` (`RED4ext.SDK` 1.1.0 + version tag toolbar fix), `dc45bb0` (2.51 merge), and `03d530e` (`Overlay.cpp`).
+   - Verified `json.lua` SHA256 (`23031288E5288803...`) is byte-identical between `CET 1.39.0` and `CET 1.39.2`, and `Native Settings UI 1.97`'s `GetVersion()` parser (`"^v(%d+)%.(%d+)%.(%d+)(.*)"`) handles `"v1.39.2"` cleanly. Zero Lua changes required.
+2. **Combined Redscript Compilation (`RED4ext 1.32.0` + Dec 14 Frameworks):**
+   - Compiled `r6\scripts\ENC\` alongside **ArchiveXL `1.29.0`**, **TweakXL `1.13.0`**, **Codeware `1.22.0`**, and **Always First Equip `2.2.3`** against Patch 2.51 `final.redscripts.bk` (`scc.exe -W`): **`ExitCode = 0`**, **0 errors**, **0 warnings**. Zero Redscript changes required.
+3. **v2.5.3 Merged PR `#1` Verification (`@Damthe`):**
+   - Verified all 5 corrected TweakDB record targets (`Character.ep1_scavenger_grunt1_melee1_pipewrench_wa_inline4`, `OdaDodgeLeftNoKerezAction`, `Attacks.ChimeraMetalstormExplodingBulletProjectile`, `KurtKrauserBoss.Combo01MeleeAttackLight02_TakedownDefinition`, and `BargQuasarPimpPrimaryEquipItemPoolEntry`) against Patch 2.51 `tweakdb_ep1.bin` and ENC's record definitions.
