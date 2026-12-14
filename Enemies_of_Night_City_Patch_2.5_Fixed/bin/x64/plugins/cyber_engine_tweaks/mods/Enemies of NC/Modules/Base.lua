@@ -3379,7 +3379,7 @@ if EnableMod then
 	setArchetypeData("Character.ep1_scavenger_grunt1_melee1_fists_ma_inline0", {"T1MeleeAbilityGrp"}, {}, {"ScavResStatModifierGrp"}, "Character.ep1_scavenger_grunt1_melee1_fists_ma_inline1", false)
 	setArchetypeData("Character.ep1_scavenger_grunt1_melee1_fists_wa_inline0", {"T1MeleeAbilityGrp"}, {}, {"ScavResStatModifierGrp"}, "Character.ep1_scavenger_grunt1_melee1_fists_wa_inline1", false)
 	setArchetypeData("Character.ep1_scavenger_grunt1_melee1_pipewrench_ma_inline4", {"T1MeleeAbilityGrp"}, {}, {"ScavResStatModifierGrp"}, "Character.ep1_scavenger_grunt1_melee1_pipewrench_ma_inline5", false)
-	setArchetypeData("Character.ep1_scavenger_grunt1_melee1_fists_wa_inline0", {"T1MeleeAbilityGrp"}, {}, {"ScavResStatModifierGrp"}, "Character.ep1_scavenger_grunt1_melee1_pipewrench_wa_inline5", false)
+	setArchetypeData("Character.ep1_scavenger_grunt1_melee1_pipewrench_wa_inline4", {"T1MeleeAbilityGrp"}, {}, {"ScavResStatModifierGrp"}, "Character.ep1_scavenger_grunt1_melee1_pipewrench_wa_inline5", false)
 	setArchetypeData("Character.ep1_scavenger_grunt1_melee1_tireiron_ma_inline4", {"T1MeleeAbilityGrp"}, {}, {"ScavResStatModifierGrp"}, "Character.ep1_scavenger_grunt1_melee1_tireiron_ma_inline5", false)
 	setArchetypeData("Character.ep1_scavenger_grunt1_melee1_tireiron_wa_inline4", {"T1MeleeAbilityGrp"}, {}, {"ScavResStatModifierGrp"}, "Character.ep1_scavenger_grunt1_melee1_tireiron_wa_inline5", false)
 
@@ -5643,7 +5643,7 @@ if EnableMod then
 
 	TweakDB:CloneRecord("OdaDodgeLeftNoKerezAction", "DashAndDodgeActions.DodgeKerenzikovLeftFrontDefinition")
 	setCOND("OdaDodgeLeftNoKerezAction", {"Condition.CalculatePathStraightFullCheckLeftClose", "Condition.TargetPOVRight"}, false)
-	TweakDB:SetFlat("OdaDodgeRightNoKerezAction.startupSubActions", {"OdaBoss.SprintToRoamDestination_inline4", "OdaBoss.SprintToTargetMeleeSandevistan_inline11", "DashAndDodgeActions.DodgeKerenzikovLeftFrontDefinition_inline8", "DashAndDodgeActions.DodgeKerenzikovLeftFrontDefinition_inline9"})
+	TweakDB:SetFlat("OdaDodgeLeftNoKerezAction.startupSubActions", {"OdaBoss.SprintToRoamDestination_inline4", "OdaBoss.SprintToTargetMeleeSandevistan_inline11", "DashAndDodgeActions.DodgeKerenzikovLeftFrontDefinition_inline8", "DashAndDodgeActions.DodgeKerenzikovLeftFrontDefinition_inline9"})
 
 	createSelector("OdaStrafeSelector", {"Condition.TargetBelow6m", "Condition.TargetPOVBelow50deg"}, {"OdaDodgeRightNoKerezAction", "OdaDodgeLeftNoKerezAction", "OdaBoss.DashLeft", "OdaBoss.DashRight"}, false)
 
@@ -8278,7 +8278,7 @@ if EnableMod then
 
 	TweakDB:SetFlat("Attacks.ChimeraMetalstormExplodingBulletProjectile.explosionAttack", "Attacks.BulletChimeraExplosion")
 	TweakDB:SetFlat("Attacks.ChimeraMetalstormExplodingBulletProjectile.projectileTemplateName", "exploding_bullet")
-	TweakDB:SetFlat("Attacks.ChimeraMetalstormPhysicalExplodingBullet.NPCAttack", "ChimeraMetalstormExplodingBulletProjectile")
+	TweakDB:SetFlat("Attacks.ChimeraMetalstormPhysicalExplodingBullet.NPCAttack", "Attacks.ChimeraMetalstormExplodingBulletProjectile")
 
 
 	
@@ -9130,7 +9130,7 @@ if EnableMod then
 	--remove red eyes for it to remain in later vfx
 	TweakDB:SetFlat("KurtKrauserBoss.Combo01MeleeAttackLight01_TakedownDefinition.startupSubActions", {"MeleeActions.BaseCloseComboMeleeAttackLightDefinition_inline5", "MeleeActions.BaseCloseComboMeleeAttackLightDefinition_inline6", "MeleeActions.BaseCloseComboMeleeAttackLightDefinition_inline7", "KurtKrauserBoss.Combo01MeleeAttackLight01Definition_inline1", "KurtKrauserBoss.Combo01MeleeAttackLight01_TakedownDefinition_inline1", "KurtKrauserBoss.Combo01MeleeAttackLight01_TakedownDefinition_inline3"})
 
-	TweakDB:SetFlat("KurtKrauserBoss.Combo01MeleeAttackLight01_TakedownDefinition.startupSubActions", {"MeleeActions.BaseCloseComboMeleeAttackLightDefinition_inline5", "MeleeActions.BaseCloseComboMeleeAttackLightDefinition_inline6", "MeleeActions.BaseCloseComboMeleeAttackLightDefinition_inline7", "KurtKrauserBoss.Combo01MeleeAttackLight02Definition_inline4", "KurtKrauserBoss.Combo01MeleeAttackLight02_TakedownDefinition_inline1", "KurtKrauserBoss.Combo01MeleeAttackLight02_TakedownDefinition_inline3"})
+	TweakDB:SetFlat("KurtKrauserBoss.Combo01MeleeAttackLight02_TakedownDefinition.startupSubActions", {"MeleeActions.BaseCloseComboMeleeAttackLightDefinition_inline5", "MeleeActions.BaseCloseComboMeleeAttackLightDefinition_inline6", "MeleeActions.BaseCloseComboMeleeAttackLightDefinition_inline7", "KurtKrauserBoss.Combo01MeleeAttackLight02Definition_inline4", "KurtKrauserBoss.Combo01MeleeAttackLight02_TakedownDefinition_inline1", "KurtKrauserBoss.Combo01MeleeAttackLight02_TakedownDefinition_inline3"})
 
 
 
