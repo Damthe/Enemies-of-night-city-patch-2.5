@@ -1,7 +1,7 @@
 # Enemies of Night City (Patch 2.5) — Bug Analysis & Compatibility Report
 
 **Target Repository:** `https://github.com/ryanyamaguchi/Enemies-of-night-city-patch-2.5`  
-**Mod Package:** `Enemies_of_Night_City_Patch_2.5_Fixed` (Patch 2.51 / v2.5.3)  
+**Mod Package:** `Enemies_of_Night_City_Patch_2.5_Fixed` (Patch 2.51 / v2.5.4)  
 **Target Dependencies Verified (ignoring `.ini` files):**
 - Cyberpunk 2077 Patch `2.51` (`3.0.88.65183`)
 - Cyber Engine Tweaks `1.39.2` (LuaJIT 2.1.0 / Lua 5.1)
@@ -263,3 +263,17 @@ All static checks were executed in an isolated temporary directory (and cleaned 
    - Compiled `r6\scripts\ENC\` alongside **ArchiveXL `1.29.0`**, **TweakXL `1.13.0`**, **Codeware `1.22.0`**, and **Always First Equip `2.2.3`** against Patch 2.51 `final.redscripts.bk` (`scc.exe -W`): **`ExitCode = 0`**, **0 errors**, **0 warnings**. Zero Redscript changes required.
 3. **v2.5.3 Merged PR `#1` Verification (`@Damthe`):**
    - Verified all 5 corrected TweakDB record targets (`Character.ep1_scavenger_grunt1_melee1_pipewrench_wa_inline4`, `OdaDodgeLeftNoKerezAction`, `Attacks.ChimeraMetalstormExplodingBulletProjectile`, `KurtKrauserBoss.Combo01MeleeAttackLight02_TakedownDefinition`, and `BargQuasarPimpPrimaryEquipItemPoolEntry`) against Patch 2.51 `tweakdb_ep1.bin` and ENC's record definitions.
+
+---
+
+## Patch 2.51 / v2.5.4 Sandevistan-vs-Sandevistan AI Fix
+
+1. **Gameplay Clip Analysis (`MedalTVCyberpunk207720261215204029212.mp4`):**
+   - `00:24` / `00:35` scanner results on `MAXTAC OPERATOR - HEAVY` (`Character.maxtac_av_LMG_mb` / `_2nd_wave`) showed no `SANDEVISTAN` ability, and during `00:44–01:07` Heavy MaxTac operators never counter-activated Sandevistan against the player's Sandevistan.
+   - `01:15–01:22` engagement with `MAXTAC OPERATOR - NETRUNNER` (which retains `Sandy2AbilityGrp`) showed delayed Sandevistan counter-activation: the NPC stayed slowed until recovering from the opening katana hit/stun state before `SandyVSandyTier2Action` (`hacks_overheat_android` + `fallback` smoke VFX) finally triggered around `01:17`.
+2. **Binary Entity & TweakDB Verification (`ep1_2_gamedata.archive` & `tweakdb_ep1.bin`):**
+   - Scanning `ep1\characters\entities\corpo\corpo__max_tac_mb.ent` and `ep1\characters\entities\corpo\corpo__ep1_max_tac_mb.ent` in `ep1_2_gamedata.archive` confirmed both templates include `man_big` Sandevistan locomotion animsets (`sandevistan = True`, `hmg_locomotion = True`) while lacking `chargejump`, `jump_attack`, and `madness` (`SE_Madness` used by `BerserkRangedActivationAction`). Vanilla Patch 2.51 also grants `Ability.HasSandevistanTier1` to `Character.maxtac_av_LMG_mb` / `_2nd_wave`.
+   - `tweakdb_ep1.bin` confirmed `ReactionsActions.SandevistanVersusSandevistan` (and `SandyVSandyTier0..3Action`) carry `animData = 0x0` (zero animation; purely parallel VFX + TimeDilation subactions inside `combat_root.behavior`), and vanilla `ReactionsActions.SandevistanVersusSandevistan_inline12.AND` checks only `[Condition.AbilityHasSandevistan, Condition.TargetIsPlayer, Condition.StatusEffectSandevistanPlayerBuff]`.
+3. **Fixes Applied (`Modules\Base.lua`):**
+   - **Line 4361 (`MaxtHeavyRanged`) & Line 4558 (`NUSAHeavyRanged`):** Restored `"Sandy2AbilityGrp"` while retaining `T3HeavyRangedNoJumpAbilityGrp` (no `Ability.HasChargeJump`), omitting `BerserkAbilityGrp`, and keeping `MaxtHeavyAbilityList` (no `Ability.HasDodge`).
+   - **Line 5539 (`HumanoidSandyVersusSandySelector`):** Removed `"Condition.NotStatusEffectTypeStun"`, `"Condition.NotStatusEffectDefeated"`, and `"Condition.NotWounded"` so Sandevistan counter-activation fires immediately when `Condition.AbilityHasSandevistan`, `Condition.TargetIsPlayer`, and `SandyVSandyOROR` pass.

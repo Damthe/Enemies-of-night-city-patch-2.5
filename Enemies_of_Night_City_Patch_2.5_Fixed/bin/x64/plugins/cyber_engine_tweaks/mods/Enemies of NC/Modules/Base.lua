@@ -4358,7 +4358,7 @@ if EnableMod then
 
 	setArchetypeData("MaxtFastNetrunner", {"Sandy2AbilityGrp", "T3NetrunnerIconOnlyAbilityGrp", "BreakHoldAbilityGrp", "HitReactionMediumAbilityGrp", "SubdermalMedAbilityGrp", "ThermoAbilityGrp", "CortexAbilityGrp", "SeeCamoAbilityGrp", "SmokeyAbilityGrp", "ICEAbilityGrp", "GraphiteAbilityGrp", "BleedImmuneAbilityGrp", "ResetImmuneAbilityGrp", "MemWipeImmuneAbilityGrp", "ShockAbilityGrp", "MeleeTakedownAbilityGrp"}, {}, {"MaxtResStatModifierGrp", "MaxtHackResStatModifierGrp"}, "ArchetypeType.FastMeleeT3", true)
 
-	setArchetypeData("MaxtHeavyRanged", {"T3HeavyRangedNoJumpAbilityGrp", "BreakHoldAbilityGrp", "HitReactionTankyAbilityGrp", "SubdermalHighAbilityGrp", "ThermoAbilityGrp", "SeeCamoAbilityGrp", "SmokeyAbilityGrp", "TacticalAbilityGrp", "BleedImmuneAbilityGrp", "ResetImmuneAbilityGrp", "MemWipeImmuneAbilityGrp", "PoisonAbilityGrp", "MeleeTakedownAbilityGrp"}, {}, {"MaxtResStatModifierGrp", "MaxtHackResStatModifierGrp"}, "ArchetypeType.HeavyRangedT3", true)
+	setArchetypeData("MaxtHeavyRanged", {"Sandy2AbilityGrp", "T3HeavyRangedNoJumpAbilityGrp", "BreakHoldAbilityGrp", "HitReactionTankyAbilityGrp", "SubdermalHighAbilityGrp", "ThermoAbilityGrp", "SeeCamoAbilityGrp", "SmokeyAbilityGrp", "TacticalAbilityGrp", "BleedImmuneAbilityGrp", "ResetImmuneAbilityGrp", "MemWipeImmuneAbilityGrp", "PoisonAbilityGrp", "MeleeTakedownAbilityGrp"}, {}, {"MaxtResStatModifierGrp", "MaxtHackResStatModifierGrp"}, "ArchetypeType.HeavyRangedT3", true)
 
 
 	MaxtAbilityList = {"Ability.CanCrouch", "Ability.CanSprint", "Ability.CanSwitchWeapon", "Ability.CanShootWhileMoving", "Ability.CanPreciseShoot", "Ability.CanChargedShoot", "Ability.CanSmartShoot", "Ability.CanUseLeftHand", "Ability.CanUseRightHand", "Ability.CanUseLegs", "Ability.CanTaunt", "Ability.CanCloseCombat", "Ability.CanUseCuttingGrenades", "Ability.CanUseSmokeGrenades", "Ability.CanUseFlashbangGrenades", "Ability.IsAVMaxTac", "Ability.IsAggressive", "Ability.HasDodge", "Ability.CanRetreat", "Ability.CanSeeThroughSmoke", "Ability.HasMemoryWipeImmunity"}
@@ -4555,7 +4555,7 @@ if EnableMod then
 
 	setArchetypeData("NUSAFastMelee", {"Sandy3AbilityGrp", "KerezAbilityGrp", "T3FastMeleeAbilityGrp", "BreakHoldAbilityGrp", "HitReactionTankyAbilityGrp", "SubdermalMedAbilityGrp", "SeeCamoAbilityGrp", "SmokeyAbilityGrp", "TacticalAbilityGrp", "BleedImmuneAbilityGrp", "MeleeTakedownAbilityGrp", "PoisonAbilityGrp"}, {}, {"NUSAResStatModifierGrp", "NUSAHackResStatModifierGrp"}, "ArchetypeType.FastMeleeT3", true)
 
-	setArchetypeData("NUSAHeavyRanged", {"T3HeavyRangedNoJumpAbilityGrp", "BreakHoldAbilityGrp", "HitReactionTankyAbilityGrp", "SubdermalHighAbilityGrp", "SeeCamoAbilityGrp", "SmokeyAbilityGrp", "TacticalAbilityGrp", "BleedImmuneAbilityGrp", "PoisonAbilityGrp"}, {}, {"NUSAResStatModifierGrp", "NUSAHackResStatModifierGrp"}, "ArchetypeType.HeavyRangedT3", true)
+	setArchetypeData("NUSAHeavyRanged", {"Sandy2AbilityGrp", "T3HeavyRangedNoJumpAbilityGrp", "BreakHoldAbilityGrp", "HitReactionTankyAbilityGrp", "SubdermalHighAbilityGrp", "SeeCamoAbilityGrp", "SmokeyAbilityGrp", "TacticalAbilityGrp", "BleedImmuneAbilityGrp", "PoisonAbilityGrp"}, {}, {"NUSAResStatModifierGrp", "NUSAHackResStatModifierGrp"}, "ArchetypeType.HeavyRangedT3", true)
 
 	--Change equip pool to rifle for fast ranged operatives and female operatives
 	NUSAAbilityList = {"Ability.CanCrouch", "Ability.CanSprint", "Ability.CanSwitchWeapon", "Ability.CanShootWhileMoving", "Ability.CanPreciseShoot", "Ability.CanChargedShoot", "Ability.CanSmartShoot", "Ability.CanUseLeftHand", "Ability.CanUseRightHand", "Ability.CanUseLegs", "Ability.CanTaunt", "Ability.CanCloseCombat", "Ability.CanUseSmokeGrenades", "Ability.CanUseFragGrenades", "Ability.CanUseFlashbangGrenades", "Ability.HasDodge", "Ability.IsBalanced"}
@@ -5536,7 +5536,7 @@ if EnableMod then
 
 
 
-	createSelector("HumanoidSandyVersusSandySelector", {"Condition.AbilityHasSandevistan", "Condition.TargetIsPlayer", "SandyVSandyOROR", "Condition.NotStatusEffectTypeStun", "Condition.NotStatusEffectDefeated", "Condition.NotWounded"}, {"SandyVSandyTier3Action", "SandyVSandyTier2Action", "SandyVSandyTier1Action", "SandyVSandyTier0Action"}, false)
+	createSelector("HumanoidSandyVersusSandySelector", {"Condition.AbilityHasSandevistan", "Condition.TargetIsPlayer", "SandyVSandyOROR"}, {"SandyVSandyTier3Action", "SandyVSandyTier2Action", "SandyVSandyTier1Action", "SandyVSandyTier0Action"}, false)
 
 
 	createComposite("HumanoidSandyVersusSandyComposite", {"HumanoidSandyVersusSandySelector"})

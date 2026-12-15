@@ -1,8 +1,14 @@
-# Enemies of Night City — Patch 2.51 (v2.5.3)
+# Enemies of Night City — Patch 2.51 (v2.5.4)
 
 Updated community patch for **Enemies of Night City** on Cyberpunk 2077 **Patch 2.51 (2.5.1)** (`3.0.88.65183`), resolving gameplay/TweakDB bugs, adding Redscript scanner integration for Shock Immunity, and ensuring full compatibility with **Cyber Engine Tweaks 1.39.2**, **RED4ext 1.32.0**, **Native Settings UI 1.97**, and **Redscript 0.5.32+ / 1.0.5**.
 
 See [`BUG_ANALYSIS_REPORT.md`](./BUG_ANALYSIS_REPORT.md) for the complete root-cause investigation of all 8 reported play-testing bugs (including editable fixes and WolvenKit remediation steps for binary `.archive` assets) and the dependency compatibility audit.
+
+## Patch 2.51 / v2.5.4 Changes
+
+- **Sandevistan-vs-Sandevistan AI Fix (`Modules\Base.lua`):**
+  - **Restored `Sandy2AbilityGrp` on `MaxtHeavyRanged` & `NUSAHeavyRanged`:** Binary inspection of `ep1\characters\entities\corpo\corpo__max_tac_mb.ent` and `corpo__ep1_max_tac_mb.ent` (`ep1_2_gamedata.archive`) confirmed both heavy entity templates include `man_big` Sandevistan locomotion animsets (`sandevistan = True`, `hmg_locomotion = True`), while lacking `chargejump`/`jump_attack`/`madness` (`SE_Madness`). Restored `"Sandy2AbilityGrp"` to `MaxtHeavyRanged` and `NUSAHeavyRanged` while keeping `T3HeavyRangedNoJumpAbilityGrp` (no Charge Jump), omitting `BerserkAbilityGrp`, and keeping `MaxtHeavyAbilityList` (no Dodge), eliminating heavy MaxTac/NUSA T-posing without stripping their Sandevistan counter-activation.
+  - **Removed Lockouts on `HumanoidSandyVersusSandySelector`:** Removed `"Condition.NotStatusEffectTypeStun"`, `"Condition.NotStatusEffectDefeated"`, and `"Condition.NotWounded"` from `HumanoidSandyVersusSandySelector` so Sandevistan-equipped skull/boss NPCs react immediately when the player triggers Sandevistan or Kerenzikov instead of stalling during hit reactions/stuns (`ReactionsActions.SandevistanVersusSandevistan` and `SandyVSandyTier0..3Action` have `animData = 0x0`, running pure VFX + TimeDilation subactions in parallel inside `combat_root.behavior` with zero animation risk).
 
 ## Patch 2.51 / v2.5.3 Changes
 
@@ -23,7 +29,7 @@ See [`BUG_ANALYSIS_REPORT.md`](./BUG_ANALYSIS_REPORT.md) for the complete root-c
 
 ## Summary of Fixes in Patch 2.5.1
 
-- **Bug 1 (T-Posing Fixes):** Added `T3HeavyRangedNoJumpAbilityGrp` and `MaxtHeavyAbilityList` so unpatched `maxtac-heavy` and `NUSAHeavyRanged` NPCs no longer trigger unsupported Charge Jump / Berserk / Sandevistan / Dodge actions; added stun/defeated/wounded/equip/defend/hit-timeout guards to `HumanoidSandyVersusSandySelector`, `BerserkRangedActivationAction`, `Consumable*Action`, `DodgeAfterHitReaction*`, and `GenericMeleeDodge*`; reverted `Items.Base_Katana_NPC_Stats_inline1` `CanGuardBreak` to `0`.
+- **Bug 1 (T-Posing Fixes — refined in `v2.5.4`):** Added `T3HeavyRangedNoJumpAbilityGrp` and `MaxtHeavyAbilityList` so unpatched `maxtac-heavy` and `NUSAHeavyRanged` NPCs no longer trigger unsupported Charge Jump / Berserk / Dodge actions (while preserving `Sandy2AbilityGrp` in `v2.5.4`); added stun/defeated/wounded/equip/defend/hit-timeout guards to `BerserkRangedActivationAction`, `Consumable*Action`, `DodgeAfterHitReaction*`, and `GenericMeleeDodge*`; reverted `Items.Base_Katana_NPC_Stats_inline1` `CanGuardBreak` to `0`.
 - **Bug 2 (Frozen / Stalled AI Fixes):** Added `WoundImmuneAbility` to `HitReactionNormalAbilityGrp` and `HitReactionLightAbilityGrp`; removed `<30%` HP lockouts from `CatchUpSelector` and `ShotgunStrafeAroundTarget*`; restored `LowHealthRetreatSelector` + `GenericArchetype.RingSelector` fallback before `HoldPosition`; bounded `ReflectQuickhackPhase` (`duration = 4`) and set `useDurationFromAnimSlot = false` on ChargeJump / Berserk phases.
 - **Bug 3 (Legendary Weapon Scaling Fix):** Fixed `createLegendaryWeapon` to stop double-applying `Quality.LegendaryQualityModifier` (which pushed quality to `8+` -> `Common`), added `scaleToPlayer = true` and `"AutoScalingItem"`, and stripped inherited `Quality.BrokenItem`.
 - **Bug 4 (Smasher Debug Symbols Fix):** Removed `"fallback"` and `"weakspot_weak"` VFX from Smasher status effects, cleared inherited `SmasherBlackwallEffect.uiData`, and restored `LocKey(1182ull)` on Smasher's Arasaka reinforcements.
